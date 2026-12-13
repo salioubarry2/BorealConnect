@@ -1,6 +1,8 @@
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
-
+import '../models/etudiant.dart';
+import '../models/cours.dart';
+import '../models/travail.dart';
 class DatabaseService {
   static Database? _database;
 
@@ -102,8 +104,30 @@ await db.insert('travaux', {
   'statut': 'Terminé',
   'coursId': devId,
 });
+
         },
       ),
     );
+
   }
+  static Future<List<Etudiant>> getEtudiants() async {
+  final db = await database;
+  final resultat = await db.query('etudiants');
+
+  return resultat.map((e) => Etudiant.fromMap(e)).toList();
+}
+
+static Future<List<Cours>> getCours() async {
+  final db = await database;
+  final resultat = await db.query('cours');
+
+  return resultat.map((c) => Cours.fromMap(c)).toList();
+}
+
+static Future<List<Travail>> getTravaux() async {
+  final db = await database;
+  final resultat = await db.query('travaux');
+
+  return resultat.map((t) => Travail.fromMap(t)).toList();
+}
 }
