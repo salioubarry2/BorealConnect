@@ -138,4 +138,21 @@ static Future<int> ajouterTravail(Travail travail) async {
 
   return await db.insert('travaux', donnees);
 }
+static Future<int> modifierTravail(Travail travail) async {
+  final db = await database;
+
+  if (travail.id == null) {
+    throw ArgumentError('Identifiant du travail manquant');
+  }
+
+  final donnees = travail.toMap();
+  donnees.remove('id');
+
+  return await db.update(
+    'travaux',
+    donnees,
+    where: 'id = ?',
+    whereArgs: [travail.id],
+  );
+}
 }
