@@ -155,4 +155,13 @@ static Future<int> modifierTravail(Travail travail) async {
     whereArgs: [travail.id],
   );
 }
+static Future<int> supprimerTravail(int id) async {
+  final db = await database;
+
+  return await db.delete(
+    'travaux',
+    where: 'id = ?',
+    whereArgs: [id],
+  );
+}
 }
