@@ -130,4 +130,12 @@ static Future<List<Travail>> getTravaux() async {
 
   return resultat.map((t) => Travail.fromMap(t)).toList();
 }
+static Future<int> ajouterTravail(Travail travail) async {
+  final db = await database;
+
+  final donnees = travail.toMap();
+  donnees.remove('id');
+
+  return await db.insert('travaux', donnees);
+}
 }
