@@ -52,6 +52,56 @@ class DatabaseService {
               FOREIGN KEY (coursId) REFERENCES cours(id)
             )
           ''');
+          await db.insert('etudiants', {
+  'nom': 'Saliou Barry',
+  'courriel': '',
+  'programme': 'Techniques des systèmes informatiques',
+});
+
+final reseauId = await db.insert('cours', {
+  'nom': 'Réseautique',
+  'enseignant': 'Adi',
+  'horaire': 'Lundi 13 h',
+  'sujet': 'Réseaux et VLAN',
+});
+
+final bddId = await db.insert('cours', {
+  'nom': 'Base de données',
+  'enseignant': 'À préciser',
+  'horaire': 'À préciser',
+  'sujet': 'SQL',
+});
+
+final devId = await db.insert('cours', {
+  'nom': 'Développement',
+  'enseignant': 'Youness Boukouchi',
+  'horaire': 'À préciser',
+  'sujet': 'Flutter et Dart',
+});
+
+await db.insert('travaux', {
+  'titre': 'TP VLAN',
+  'consignes': 'Créer deux VLAN et vérifier la communication',
+  'dateLimite': '21/09/2026',
+  'statut': 'À remettre',
+  'coursId': reseauId,
+});
+
+await db.insert('travaux', {
+  'titre': 'Exercice SQL',
+  'consignes': 'Écrire des requêtes SQL',
+  'dateLimite': '',
+  'statut': 'En cours',
+  'coursId': bddId,
+});
+
+await db.insert('travaux', {
+  'titre': 'Maquette Boréal',
+  'consignes': 'Créer une maquette avec Figma',
+  'dateLimite': '',
+  'statut': 'Terminé',
+  'coursId': devId,
+});
         },
       ),
     );
