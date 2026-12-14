@@ -19,7 +19,32 @@ class DatabaseService {
     return await databaseFactoryFfiWeb.openDatabase(
       'boreal_connect.db',
       options: OpenDatabaseOptions(
-        version: 1,
+        version: 2,
+
+onUpgrade: (db, oldVersion, newVersion) async {
+  if (oldVersion < 2) {
+    await db.update(
+      'cours',
+      {
+        'enseignant': 'Ulrich Dessouassi',
+        'horaire': 'Lundi à 16 h',
+        'sujet': 'SQL et NoSQL',
+      },
+      where: 'nom = ?',
+      whereArgs: ['Base de données'],
+    );
+
+    await db.update(
+      'cours',
+      {
+        'enseignant': 'Youness Boukouchi',
+        'horaire': 'Mercredi à 14 h',
+      },
+      where: 'nom = ?',
+      whereArgs: ['Développement'],
+    );
+  }
+},
         onConfigure: (db) async {
           await db.execute('PRAGMA foreign_keys = ON');
         },
@@ -69,15 +94,15 @@ final reseauId = await db.insert('cours', {
 
 final bddId = await db.insert('cours', {
   'nom': 'Base de données',
-  'enseignant': 'À préciser',
-  'horaire': 'À préciser',
-  'sujet': 'SQL',
+  'enseignant': 'Ulrich Dessouassi',
+  'horaire': 'Lundi à 16 h',
+  'sujet': 'SQL et NoSQL',
 });
 
 final devId = await db.insert('cours', {
   'nom': 'Développement',
   'enseignant': 'Youness Boukouchi',
-  'horaire': 'À préciser',
+  'horaire': 'Mercredi à 14 h',
   'sujet': 'Flutter et Dart',
 });
 
