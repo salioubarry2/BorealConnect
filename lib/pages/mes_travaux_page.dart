@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/travail.dart';
 import '../models/cours.dart';
 import '../services/database_service.dart';
+import 'detail_travail_page.dart';
 
 class MesTravauxPage extends StatefulWidget {
   final int? coursId;
@@ -206,7 +207,21 @@ class _MesTravauxPageState extends State<MesTravauxPage> {
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
 
-        onTap: () {},
+        onTap: () async {
+  await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DetailTravailPage(
+        travail: travail,
+        nomCours: obtenirNomCours(travail.coursId),
+      ),
+    ),
+  );
+
+  if (mounted) {
+    await chargerTravaux();
+  }
+},
 
         child: Padding(
           padding: const EdgeInsets.all(18),
