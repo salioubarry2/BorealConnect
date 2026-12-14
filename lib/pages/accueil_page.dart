@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'tableau_bord_page.dart';
+import 'mes_cours_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -138,11 +139,18 @@ class AccueilPage extends StatelessWidget {
 ),
 
                             carteMenu(
-                              'Mes cours',
-                              Icons.menu_book_rounded,
-                              const Color(0xFF2563EB),
-                              () {},
-                            ),
+  'Mes cours',
+  Icons.menu_book_rounded,
+  const Color(0xFF2563EB),
+  () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const MesCoursPage(),
+      ),
+    );
+  },
+),
 
                             carteMenu(
                               'Mes travaux',
