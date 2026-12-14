@@ -19,7 +19,7 @@ class DatabaseService {
     return await databaseFactoryFfiWeb.openDatabase(
       'boreal_connect.db',
       options: OpenDatabaseOptions(
-        version: 2,
+        version: 3,
 
 onUpgrade: (db, oldVersion, newVersion) async {
   if (oldVersion < 2) {
@@ -44,6 +44,16 @@ onUpgrade: (db, oldVersion, newVersion) async {
       whereArgs: ['Développement'],
     );
   }
+  if (oldVersion < 3) {
+  await db.update(
+    'etudiants',
+    {
+      'courriel': 'Salioubarry652@gmail.com',
+    },
+    where: 'nom = ? AND courriel = ?',
+    whereArgs: ['Saliou Barry', ''],
+  );
+}
 },
         onConfigure: (db) async {
           await db.execute('PRAGMA foreign_keys = ON');
@@ -81,7 +91,7 @@ onUpgrade: (db, oldVersion, newVersion) async {
           ''');
           await db.insert('etudiants', {
   'nom': 'Saliou Barry',
-  'courriel': '',
+  'courriel': 'Salioubarry652@gmail.com',
   'programme': 'Techniques des systèmes informatiques',
 });
 
