@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/cours.dart';
 import 'mes_travaux_page.dart';
+import 'documents_cours_page.dart';
 
 class DetailCoursPage extends StatelessWidget {
   final Cours cours;
@@ -128,7 +129,16 @@ class DetailCoursPage extends StatelessWidget {
                     'Voir les documents',
                     Icons.folder_open,
                     const Color(0xFF2563EB),
-                    () {},
+                    () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DocumentsCoursPage(
+        cours: cours,
+      ),
+    ),
+  );
+},
                   ),
 
                   const SizedBox(height: 15),
