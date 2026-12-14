@@ -4,9 +4,51 @@ import 'tableau_bord_page.dart';
 import 'mes_cours_page.dart';
 import 'mes_travaux_page.dart';
 import 'mon_profil_page.dart';
+import '../services/database_service.dart';
 
-class AccueilPage extends StatelessWidget {
+class AccueilPage extends StatefulWidget {
   const AccueilPage({super.key});
+
+  @override
+  State<AccueilPage> createState() => _AccueilPageState();
+}
+
+class _AccueilPageState extends State<AccueilPage> {
+  String prenom = '';
+  String initiales = '';
+
+  @override
+  void initState() {
+    super.initState();
+    chargerEtudiant();
+  }
+
+  Future<void> chargerEtudiant() async {
+    try {
+      final etudiants = await DatabaseService.getEtudiants();
+
+      if (!mounted) return;
+
+      if (etudiants.isNotEmpty) {
+        final nomComplet = etudiants.first.nom.trim();
+
+        if (nomComplet.isEmpty) return;
+
+        final parties = nomComplet.split(RegExp(r'\s+'));
+
+        setState(() {
+          prenom = parties.first;
+
+          initiales = parties
+              .take(2)
+              .map((mot) => mot[0].toUpperCase())
+              .join();
+        });
+      }
+    } catch (e) {
+      debugPrint('Erreur de chargement du profil : $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +76,7 @@ class AccueilPage extends StatelessWidget {
                         bottomRight: Radius.circular(30),
                       ),
                     ),
-                    child: const Column(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
@@ -55,7 +97,7 @@ class AccueilPage extends StatelessWidget {
                               radius: 23,
                               backgroundColor: Colors.white,
                               child: Text(
-                                'SB',
+                                initiales,
                                 style: TextStyle(
                                   color: Color(0xFF004D40),
                                   fontWeight: FontWeight.bold,
@@ -69,7 +111,9 @@ class AccueilPage extends StatelessWidget {
                         SizedBox(height: 35),
 
                         Text(
-                          'Bonjour, Saliou !',
+                        prenom.isEmpty
+    ? 'Bonjour !'
+    : 'Bonjour, $prenom !',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 28,
@@ -161,15 +205,18 @@ class AccueilPage extends StatelessWidget {
                               'Mon profil',
                               Icons.person_rounded,
                               const Color(0xFF7C3AED),
-                              () {
-                                Navigator.push(
-                                  context,
+                              () async {
+  await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const MonProfilPage(),
+    ),
+  );
 
-                                  MaterialPageRoute(
-                                    builder: (context) => const MonProfilPage(),
-                                  ),
-                                );
-                              },
+  if (mounted) {
+    await chargerEtudiant();
+  }
+},
                             ),
                           ],
                         );
