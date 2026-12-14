@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'tableau_bord_page.dart';
 import 'mes_cours_page.dart';
 import 'mes_travaux_page.dart';
+import 'mon_profil_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -23,10 +25,7 @@ class AccueilPage extends StatelessWidget {
                     padding: const EdgeInsets.all(25),
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [
-                          Color(0xFF004D40),
-                          Color(0xFF00796B),
-                        ],
+                        colors: [Color(0xFF004D40), Color(0xFF00796B)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -40,11 +39,7 @@ class AccueilPage extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.school,
-                              color: Colors.white,
-                              size: 32,
-                            ),
+                            Icon(Icons.school, color: Colors.white, size: 32),
                             SizedBox(width: 10),
                             Expanded(
                               child: Text(
@@ -86,10 +81,7 @@ class AccueilPage extends StatelessWidget {
 
                         Text(
                           'Bienvenue dans votre espace étudiant',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                          ),
+                          style: TextStyle(color: Colors.white, fontSize: 15),
                         ),
 
                         SizedBox(height: 15),
@@ -110,68 +102,74 @@ class AccueilPage extends StatelessWidget {
                   ),
 
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: LayoutBuilder(
                       builder: (context, constraints) {
                         return GridView.count(
-                          crossAxisCount:
-                              constraints.maxWidth < 300 ? 1 : 2,
+                          crossAxisCount: constraints.maxWidth < 300 ? 1 : 2,
                           shrinkWrap: true,
-                          physics:
-                              const NeverScrollableScrollPhysics(),
+                          physics: const NeverScrollableScrollPhysics(),
                           crossAxisSpacing: 16,
                           mainAxisSpacing: 16,
                           mainAxisExtent: 165,
                           children: [
                             carteMenu(
-  'Tableau de bord',
-  Icons.dashboard_rounded,
-  const Color(0xFF00796B),
-  () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const TableauBordPage(),
-      ),
-    );
-  },
-),
+                              'Tableau de bord',
+                              Icons.dashboard_rounded,
+                              const Color(0xFF00796B),
+                              () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        const TableauBordPage(),
+                                  ),
+                                );
+                              },
+                            ),
 
                             carteMenu(
-  'Mes cours',
-  Icons.menu_book_rounded,
-  const Color(0xFF2563EB),
-  () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const MesCoursPage(),
-      ),
-    );
-  },
-),
+                              'Mes cours',
+                              Icons.menu_book_rounded,
+                              const Color(0xFF2563EB),
+                              () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const MesCoursPage(),
+                                  ),
+                                );
+                              },
+                            ),
 
                             carteMenu(
-  'Mes travaux',
-  Icons.assignment_rounded,
-  const Color(0xFFE07816),
-  () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const MesTravauxPage(),
-      ),
-    );
-  },
-),
+                              'Mes travaux',
+                              Icons.assignment_rounded,
+                              const Color(0xFFE07816),
+                              () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        const MesTravauxPage(),
+                                  ),
+                                );
+                              },
+                            ),
 
                             carteMenu(
                               'Mon profil',
                               Icons.person_rounded,
                               const Color(0xFF7C3AED),
-                              () {},
+                              () {
+                                Navigator.push(
+                                  context,
+
+                                  MaterialPageRoute(
+                                    builder: (context) => const MonProfilPage(),
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         );
@@ -182,9 +180,7 @@ class AccueilPage extends StatelessWidget {
                   const SizedBox(height: 30),
 
                   Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: const Color(0xFFE0F2F1),
@@ -202,8 +198,7 @@ class AccueilPage extends StatelessWidget {
 
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 'Collège Boréal',
@@ -235,10 +230,7 @@ class AccueilPage extends StatelessWidget {
                   const Center(
                     child: Text(
                       'BorealConnect • 2026',
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: Colors.grey, fontSize: 13),
                     ),
                   ),
 
@@ -275,11 +267,7 @@ class AccueilPage extends StatelessWidget {
                 color: couleur.withAlpha(30),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(
-                icone,
-                color: couleur,
-                size: 35,
-              ),
+              child: Icon(icone, color: couleur, size: 35),
             ),
 
             const SizedBox(height: 15),
