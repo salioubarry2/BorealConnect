@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'tableau_bord_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -123,11 +124,18 @@ class AccueilPage extends StatelessWidget {
                           mainAxisExtent: 165,
                           children: [
                             carteMenu(
-                              'Tableau de bord',
-                              Icons.dashboard_rounded,
-                              const Color(0xFF00796B),
-                              () {},
-                            ),
+  'Tableau de bord',
+  Icons.dashboard_rounded,
+  const Color(0xFF00796B),
+  () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const TableauBordPage(),
+      ),
+    );
+  },
+),
 
                             carteMenu(
                               'Mes cours',
