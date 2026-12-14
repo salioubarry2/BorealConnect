@@ -199,4 +199,21 @@ static Future<int> supprimerTravail(int id) async {
     whereArgs: [id],
   );
 }
+static Future<int> modifierEtudiant(Etudiant etudiant) async {
+  final db = await database;
+
+  if (etudiant.id == null) {
+    throw ArgumentError('Identifiant de l’étudiant manquant');
+  }
+
+  final donnees = etudiant.toMap();
+  donnees.remove('id');
+
+  return await db.update(
+    'etudiants',
+    donnees,
+    where: 'id = ?',
+    whereArgs: [etudiant.id],
+  );
+}
 }
