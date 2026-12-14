@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/cours.dart';
+import 'mes_travaux_page.dart';
 
 class DetailCoursPage extends StatelessWidget {
   final Cours cours;
@@ -133,11 +134,20 @@ class DetailCoursPage extends StatelessWidget {
                   const SizedBox(height: 15),
 
                   boutonRessource(
-                    'Voir les travaux',
-                    Icons.assignment,
-                    const Color(0xFF00796B),
-                    () {},
-                  ),
+  'Voir les travaux',
+  Icons.assignment,
+  const Color(0xFF00796B),
+  () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => MesTravauxPage(
+          coursId: cours.id,
+        ),
+      ),
+    );
+  },
+),
 
                   const SizedBox(height: 25),
                 ],
