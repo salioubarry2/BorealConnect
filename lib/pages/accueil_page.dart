@@ -6,93 +6,221 @@ class AccueilPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF3F6F9),
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const SizedBox(height: 40),
+        child: SingleChildScrollView(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 700),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(25),
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Color(0xFF004D40),
+                          Color(0xFF00796B),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(30),
+                        bottomRight: Radius.circular(30),
+                      ),
+                    ),
+                    child: const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.school,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                'BorealConnect',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            CircleAvatar(
+                              radius: 23,
+                              backgroundColor: Colors.white,
+                              child: Text(
+                                'SB',
+                                style: TextStyle(
+                                  color: Color(0xFF004D40),
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
 
-                const Text(
-                  'BORÉAL',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
+                        SizedBox(height: 35),
+
+                        Text(
+                          'Bonjour, Saliou !',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        SizedBox(height: 8),
+
+                        Text(
+                          'Bienvenue dans votre espace étudiant',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                          ),
+                        ),
+
+                        SizedBox(height: 15),
+                      ],
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 25),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(22, 30, 22, 15),
+                    child: Text(
+                      'Accès rapide',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF19332F),
+                      ),
+                    ),
+                  ),
 
-                const Text(
-                  'Accueil',
-                  style: TextStyle(fontSize: 20),
-                ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                    ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return GridView.count(
+                          crossAxisCount:
+                              constraints.maxWidth < 300 ? 1 : 2,
+                          shrinkWrap: true,
+                          physics:
+                              const NeverScrollableScrollPhysics(),
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                          mainAxisExtent: 165,
+                          children: [
+                            carteMenu(
+                              'Tableau de bord',
+                              Icons.dashboard_rounded,
+                              const Color(0xFF00796B),
+                              () {},
+                            ),
 
-                const SizedBox(height: 25),
+                            carteMenu(
+                              'Mes cours',
+                              Icons.menu_book_rounded,
+                              const Color(0xFF2563EB),
+                              () {},
+                            ),
 
-                const Text(
-                  'Bienvenue, Saliou !',
-                  style: TextStyle(fontSize: 17),
-                ),
+                            carteMenu(
+                              'Mes travaux',
+                              Icons.assignment_rounded,
+                              const Color(0xFFE07816),
+                              () {},
+                            ),
 
-                const SizedBox(height: 60),
+                            carteMenu(
+                              'Mon profil',
+                              Icons.person_rounded,
+                              const Color(0xFF7C3AED),
+                              () {},
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
 
-                boutonMenu(
-                  'Tableau de bord',
-                  Icons.bar_chart,
-                  () {},
-                ),
+                  const SizedBox(height: 30),
 
-                const SizedBox(height: 35),
+                  Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                    ),
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE0F2F1),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(
+                          Icons.school_outlined,
+                          color: Color(0xFF00695C),
+                          size: 35,
+                        ),
 
-                boutonMenu(
-                  'Mes cours',
-                  Icons.menu_book,
-                  () {},
-                ),
+                        SizedBox(width: 15),
 
-                const SizedBox(height: 35),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Collège Boréal',
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF004D40),
+                                ),
+                              ),
 
-                boutonMenu(
-                  'Mes travaux',
-                  Icons.folder,
-                  () {},
-                ),
+                              SizedBox(height: 5),
 
-                const SizedBox(height: 35),
+                              Text(
+                                'Techniques des systèmes informatiques',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF00695C),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
 
-                boutonMenu(
-                  'Mon profil',
-                  Icons.person,
-                  () {},
-                ),
+                  const SizedBox(height: 35),
 
-                const SizedBox(height: 70),
+                  const Center(
+                    child: Text(
+                      'BorealConnect • 2026',
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
 
-                const Text(
-                  'Votre espace étudiant',
-                  style: TextStyle(fontSize: 16),
-                ),
-
-                const SizedBox(height: 15),
-
-                const Text(
-                  'pour suivre vos cours et vos travaux',
-                  style: TextStyle(fontSize: 16),
-                ),
-
-                const SizedBox(height: 60),
-
-                const Divider(),
-
-                const Text(
-                  'BorealConnect',
-                  style: TextStyle(color: Colors.grey),
-                ),
-
-                const SizedBox(height: 20),
-              ],
+                  const SizedBox(height: 25),
+                ],
+              ),
             ),
           ),
         ),
@@ -100,25 +228,48 @@ class AccueilPage extends StatelessWidget {
     );
   }
 
-  Widget boutonMenu(
+  Widget carteMenu(
     String titre,
     IconData icone,
+    Color couleur,
     VoidCallback action,
   ) {
-    return SizedBox(
-      width: 270,
-      height: 50,
-      child: ElevatedButton.icon(
-        onPressed: action,
-        icon: Icon(icone),
-        label: Text(titre),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFE0F2B6),
-          foregroundColor: Colors.black87,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-          ),
+    return Material(
+      color: Colors.white,
+      elevation: 3,
+      shadowColor: Colors.black26,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: action,
+        borderRadius: BorderRadius.circular(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                color: couleur.withAlpha(30),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(
+                icone,
+                color: couleur,
+                size: 35,
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            Text(
+              titre,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF263238),
+              ),
+            ),
+          ],
         ),
       ),
     );
