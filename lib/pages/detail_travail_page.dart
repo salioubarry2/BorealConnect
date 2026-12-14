@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/travail.dart';
+import 'formulaire_travail_page.dart';
 
 class DetailTravailPage extends StatelessWidget {
   final Travail travail;
@@ -35,6 +36,34 @@ class DetailTravailPage extends StatelessWidget {
       backgroundColor: const Color(0xFFF3F6F9),
 
       appBar: AppBar(
+        actions: [
+  IconButton(
+    tooltip: 'Modifier le travail',
+    icon: const Icon(Icons.edit_outlined),
+
+    onPressed: () async {
+      final modification = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => FormulaireTravailPage(
+            travail: travail,
+          ),
+        ),
+      );
+
+      if (modification == true && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Travail modifié avec succès'),
+            backgroundColor: Color(0xFF00695C),
+          ),
+        );
+
+        Navigator.pop(context);
+      }
+    },
+  ),
+],
         title: const Text('Détails du travail'),
         centerTitle: true,
         backgroundColor: const Color(0xFF00695C),
