@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/etudiant.dart';
 import '../services/database_service.dart';
+import 'modifier_profil_page.dart';
 
 class MonProfilPage extends StatefulWidget {
   const MonProfilPage({super.key});
@@ -209,7 +210,29 @@ class _MonProfilPageState extends State<MonProfilPage> {
                                   width: double.infinity,
                                   height: 55,
                                   child: ElevatedButton.icon(
-                                    onPressed: null,
+                                    onPressed: () async {
+  final modification = await Navigator.push<bool>(
+    context,
+    MaterialPageRoute(
+      builder: (context) => ModifierProfilPage(
+        etudiant: profil,
+      ),
+    ),
+  );
+
+  if (modification == true && mounted) {
+    await chargerProfil();
+
+    if (!context.mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Profil modifié avec succès'),
+        backgroundColor: Color(0xFF00695C),
+      ),
+    );
+  }
+},
                                     icon: const Icon(
                                       Icons.edit_outlined,
                                     ),
