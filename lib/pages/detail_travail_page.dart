@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/travail.dart';
 import 'formulaire_travail_page.dart';
+import '../services/database_service.dart';
 
 class DetailTravailPage extends StatelessWidget {
   final Travail travail;
@@ -63,6 +64,104 @@ class DetailTravailPage extends StatelessWidget {
       }
     },
   ),
+  IconButton(
+  tooltip: 'Supprimer le travail',
+  icon: const Icon(Icons.delete_outline),
+
+  onPressed: () async {
+    final confirmation = await showDialog<bool>(
+      context: context,
+
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+
+          icon: const Icon(
+            Icons.delete_outline,
+            color: Colors.red,
+            size: 45,
+          ),
+
+          title: const Text(
+            'Supprimer le travail',
+          ),
+
+          content: Text(
+            'Voulez-vous vraiment supprimer '
+            '« ${travail.titre} » ?\n\n'
+            'Cette action est irréversible.',
+          ),
+
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+
+              child: const Text('Annuler'),
+            ),
+
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+
+              child: const Text('Supprimer'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmation != true || !context.mounted) {
+      return;
+    }
+
+    try {
+      final id = travail.id;
+
+      if (id == null) {
+        throw Exception('Identifiant manquant');
+      }
+
+      final resultat =
+          await DatabaseService.supprimerTravail(id);
+
+      if (!context.mounted) return;
+
+      if (resultat != 1) {
+        throw Exception('Travail introuvable');
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Travail supprimé avec succès'),
+          backgroundColor: Color(0xFF00695C),
+        ),
+      );
+
+      Navigator.pop(context);
+    } catch (e) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Impossible de supprimer le travail.',
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  },
+),
 ],
         title: const Text('Détails du travail'),
         centerTitle: true,
