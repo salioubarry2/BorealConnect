@@ -3,6 +3,7 @@ import '../models/travail.dart';
 import '../models/cours.dart';
 import '../services/database_service.dart';
 import 'detail_travail_page.dart';
+import 'formulaire_travail_page.dart';
 
 class MesTravauxPage extends StatefulWidget {
   final int? coursId;
@@ -95,6 +96,43 @@ class _MesTravauxPageState extends State<MesTravauxPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+  backgroundColor: const Color(0xFF00695C),
+  foregroundColor: Colors.white,
+
+  icon: const Icon(Icons.add),
+
+  label: const Text(
+    'Ajouter un travail',
+    style: TextStyle(
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+
+  onPressed: () async {
+    final ajout = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FormulaireTravailPage(
+          coursId: widget.coursId,
+        ),
+      ),
+    );
+
+    if (ajout == true && mounted) {
+      await chargerTravaux();
+
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Travail ajouté avec succès'),
+          backgroundColor: Color(0xFF00695C),
+        ),
+      );
+    }
+  },
+),
       backgroundColor: const Color(0xFFF3F6F9),
 
       appBar: AppBar(
