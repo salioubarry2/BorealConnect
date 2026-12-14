@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/cours.dart';
 import '../services/database_service.dart';
+import 'detail_cours_page.dart';
 
 class MesCoursPage extends StatefulWidget {
   const MesCoursPage({super.key});
@@ -170,7 +171,16 @@ class _MesCoursPageState extends State<MesCoursPage> {
             size: 18,
           ),
 
-          onTap: () {},
+          onTap: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DetailCoursPage(
+        cours: cours,
+      ),
+    ),
+  );
+},
         ),
       ),
     );
